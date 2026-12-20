@@ -273,7 +273,7 @@
     });
   }
 
-  /* ---------- contact form → FormSubmit (formsubmit.co) → podatelna@ ---------- */
+  /* ---------- contact form → Web3Forms (web3forms.com) → podatelna@ ---------- */
   const form = document.getElementById('contactForm');
   if (form) {
     const note = form.querySelector('.form-note');
