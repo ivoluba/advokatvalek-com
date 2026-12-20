@@ -290,9 +290,12 @@
       btn.disabled = true; form.classList.add('is-sending');
       note.textContent = T.sending;
       try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 20000);
         const res = await fetch(form.getAttribute('action'), {
-          method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }
+          method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, signal: ctrl.signal
         });
+        clearTimeout(timer);
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !(data.ok || data.success === true || data.success === 'true')) throw new Error(data.message || 'send');
         form.reset();
